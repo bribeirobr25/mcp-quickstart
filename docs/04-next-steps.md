@@ -1,12 +1,7 @@
-# 04 — Remote experiments (not yet validated)
+# 04 — Security and remote experiments
 
-The next experiment should expose a dedicated synthetic-only MCP endpoint over HTTPS, after explicit authorization and review of hosting, access control, resource limits, cost and teardown. Use a separate environment; never expose the local unauthenticated implementation unchanged.
+The local Python example is intentionally loopback-only. Do not expose it unchanged to the internet. A separate supervised experiment validated a synthetic hosted TypeScript MCP workflow over HTTPS, including discovery, remote calls, one reported ChatGPT plugin execution, edge protection and explicit shutdown.
 
-Candidate sequence:
+Continue with [05 — From local MCP to a remote AI tool](05-remote-worker.md). This guide uses independently written teaching source that has not itself been executed. It includes a disabled-first configuration, short expiry window, verification and cleanup. Test the exact code before deployment, and obtain explicit approval for hosting, access control, costs and teardown.
 
-1. Implement an isolated hosted equivalent of `ping` with the same response contract.
-2. Connect the endpoint to a supported MCP client and verify discovery and invocation.
-3. Match a newly generated proof with a server-side record and stop the experiment.
-4. Independently investigate authenticated access, event subscription, event delivery and execution. A tool invocation is not proof of automatic model execution.
-
-Cloudflare Workers with TypeScript is a candidate, not a verified implementation. No hosting provider, public endpoint, authentication flow or event mechanism is implemented by this release. No external messaging service is integrated. Do not assume a free plan, particular permissions, or existing AI subscription covers these operations.
+Authentication, authorization, event subscriptions, delivery, replay resistance and automatic model execution remain separate work. A tool invocation is not proof of automatic model execution. No external messaging service is integrated. Do not assume a free plan, particular permissions, or existing AI subscription covers these operations.
